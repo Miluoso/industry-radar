@@ -44,6 +44,9 @@ jobs:
           python -c "print('中文编码正常')"
 
       - name: Syntax check
+        # PowerShell does not expand globs for native commands, so let Python
+        # walk the tree itself; identical behavior on bash and Windows runners.
+        shell: bash
         run: |
           python -m py_compile server/contracts.py server/supervisor.py server/evidence_bus.py
           python -m py_compile server/agents/*.py pipeline/run.py scripts/verify_readme.py scripts/check_consistency.py scripts/sdt_validate.py
@@ -90,11 +93,13 @@ jobs:
           print(f"frontmatter OK; description {len(desc)} chars (claude.ai <= 200)")
           PY
 
-      - name: No raw corpus in repository
+      - name: No raw transcripts or generated artifacts in repository
         run: |
-          test ! -f data/raw/issues.jsonl.tracked || exit 1
           python - <<'PY'
-          # The published tree must not contain raw comment transcripts.
+          # data/raw/issues.jsonl is a publishable structured index (URL, IDs,
+          # timestamps, counts, one-line summary). What must NOT ship are raw
+          # comment transcripts / personal data, and generated artifacts.
+          import json
           import os
           bad = []
           for root, dirs, files in os.walk("."):
@@ -104,5 +109,15 @@ jobs:
                   if "evidence.sqlite" in p or p.endswith(".pyc"):
                       bad.append(p)
           assert not bad, f"generated artifacts present in tree: {bad}"
-          print("no generated artifacts in tree")
+
+          # The shipped index must carry only whitelisted metadata fields.
+          allowed = {"source", "platform_id", "repo", "url", "published_at",
+                     "collected_at", "title", "labels", "comments",
+                     "reactions_total", "reactions_plus1", "pain_cluster", "note"}
+          with open("data/raw/issues.jsonl", encoding="utf-8") as fh:
+              for line in fh:
+                  if line.strip():
+                      extra = set(json.loads(line)) - allowed
+                      assert not extra, f"raw corpus fields leaked into shipped index: {extra}"
+          print("no raw transcripts, personal data, or generated artifacts")
           PY
