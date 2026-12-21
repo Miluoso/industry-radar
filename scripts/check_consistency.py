@@ -100,6 +100,15 @@ def main() -> int:
         if token not in ci:
             problems.append(f"CI workflow missing step: {token}")
 
+    # 6b. Guard the YAML shape that broke Actions before: a single-line
+    # `run: python -c "..."` containing escaped quotes. GitHub reported
+    # "Invalid workflow file" and no job ran, while local steps all passed.
+    for line in ci.splitlines():
+        stripped = line.strip()
+        if stripped.startswith("run: python -c ") and '\\"' in stripped:
+            problems.append("CI has a single-line run: python -c with escaped quotes; "
+                            "use a run: | block instead (invalid YAML on Actions)")
+
     # 7. Tests must cover each runtime module by name
     tests = "\n".join(read(f"tests/{p.name}") for p in (ROOT / "tests").glob("test_*.py"))
     for mod in ("contracts", "evidence_bus", "supervisor", "normalize", "decide", "pipeline", "sdt"):
