@@ -1,0 +1,103 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    # Weekly re-check so stale competitive prices/paper stats cannot rot silently.
+    - cron: "17 3 * * 1"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+# Windows runners default to a non-UTF-8 console code page; force UTF-8 so
+# Chinese output behaves the same on every OS in the matrix.
+env:
+  PYTHONUTF8: "1"
+  PYTHONIOENCODING: utf-8
+
+jobs:
+  test:
+    name: py${{ matrix.python }} / ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+
+      - name: Verify Python and UTF-8 output
+        run: |
+          python -V
+          python -c "print('中文编码正常')"
+
+      - name: Syntax check
+        run: |
+          python -m py_compile server/contracts.py server/supervisor.py server/evidence_bus.py
+          python -m py_compile server/agents/*.py pipeline/run.py scripts/verify_readme.py scripts/check_consistency.py
+
+      - name: Unit tests (offline)
+        run: python -m unittest discover -s tests -t . -v
+
+      - name: Pipeline smoke test (real demo signals, isolated ledger)
+        run: python pipeline/run.py --input data/raw/issues.jsonl --out data/analysis/latest.json --report data/analysis/latest.md --task ci --no-persist
+
+      - name: Number freshness check
+        run: python scripts/verify_readme.py
+
+      - name: Cross-artifact consistency
+        run: python scripts/check_consistency.py
+
+  packaging:
+    name: Skill structure
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Frontmatter and description length
+        run: |
+          python - <<'PY'
+          import re
+          text = open("SKILL.md", encoding="utf-8").read()
+          fm = re.match(r"^---\r?\n(.*?)\r?\n---\r?\n", text, re.S).group(1)
+          name = re.search(r"^name:\s*(.+)$", fm, re.M).group(1).strip()
+          desc = re.search(r"^description:\s*(.+?)(?=^\w+:|\Z)", fm, re.M | re.S).group(1)
+          desc = " ".join(desc.split()).strip("\"'")
+          assert name == "industry-radar", name
+          assert len(desc) <= 1024, f"description too long: {len(desc)}"
+          for kw in ["industry research", "痛点发现", "市场机会", "选品调研"]:
+              assert kw in desc, f"missing trigger: {kw}"
+          print(f"frontmatter OK; description {len(desc)} chars")
+          PY
+
+      - name: No raw corpus in repository
+        run: |
+          test ! -f data/raw/issues.jsonl.tracked || exit 1
+          python - <<'PY'
+          # The published tree must not contain raw comment transcripts.
+          import os
+          bad = []
+          for root, dirs, files in os.walk("."):
+              dirs[:] = [d for d in dirs if d not in (".git", "__pycache__")]
+              for f in files:
+                  p = os.path.join(root, f)
+                  if "evidence.sqlite" in p or p.endswith(".pyc"):
+                      bad.append(p)
+          assert not bad, f"generated artifacts present in tree: {bad}"
+          print("no generated artifacts in tree")
+          PY

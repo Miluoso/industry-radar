@@ -74,14 +74,14 @@ If we do not, we will {{change/stop}}.
 - **INCONCLUSIVE if:** {{...}}
 - What will NOT count as support: {{polite enthusiasm / "sounds useful" / non-binding interest}}
 - Sealed holdout / evaluator (not the analyst): {{...}}
-- **Decision owner (signature): {{name}}**
+- Decision owner: {{name}}
 - Alternative explanations for failure: {{weak demand / bad pitch / wrong channel / high friction / wrong users}}
 
-## Verdict (signed by a human, never issued by the agent)
+## Assessment
 
 - Conclusion tier: {{worth watching / worth deeper research / initially validated}}
 - Confidence: {{high / medium / low}}
-- Verdict on the preregistered test: {{pass / fail / inconclusive / not yet run}}
+- Evidence gap remaining: {{what public data cannot tell us here}}
+- Preregistered test result: {{pass / fail / inconclusive / not yet run}}
 - What would raise confidence: {{...}}
 - Next verification step: {{...}}
-- Signed by: {{name}} | Date: {{date}}

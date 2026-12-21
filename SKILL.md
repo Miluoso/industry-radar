@@ -40,11 +40,12 @@ business" on thin evidence.
 5. **Separate the three layers.** This Skill is the research method and orchestration
    layer. A collection engine moves data. A platform visualizes it. Do not pretend the
    Skill itself is a running server or a dashboard.
-6. **The gate: AI never issues the final verdict.** You may explore, rank, and
-   generate candidates. You may not decide "this is worth building". Stop at
-   candidate + evidence chain + a preregistered validation playbook; a human signs
-   the verdict. Exploration and confirmation are different jobs and must not be
-   blended (see `references/scientific-foundations.md`).
+6. **Know the evidence ceiling.** Public signals (discussions, stars, funding,
+   search trends) cannot establish willingness to pay, retention, or procurement.
+   That gap can only be closed by payment, purchase, or interview evidence. Output
+   therefore stops at candidate + evidence chain + a preregistered validation
+   playbook; treating an exploratory result as confirmation distorts the conclusion
+   (see `references/scientific-foundations.md`).
 
 ## The research chain
 
@@ -148,7 +149,8 @@ frequency, persistence; user workaround behavior; solution/competitor coverage a
 behavioral evidence (payment, procurement, churn); opportunity hypothesis with target
 user; counter-evidence and failure conditions; conclusion tier, confidence, evidence
 chain, and **a preregistered validation playbook** with fixed thresholds and a named
-decision owner. The verdict is never issued by the agent.
+decision owner. State explicitly which claims public signals cannot support, so the
+remaining evidence gap is visible to the reader.
 
 ## Reference index (load on demand)
 

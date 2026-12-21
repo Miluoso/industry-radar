@@ -168,7 +168,7 @@ separately. Report the counter-evidence alongside the tail signal.
 | Skill rule | Foundation |
 |---|---|
 | Failure condition written before evidence | Popper; Nosek & Errington; Simmons et al. |
-| AI may not issue the final verdict | Exploration vs confirmation (Wagenmakers; COS) |
+| Public signals cannot establish payment intent | Exploration vs confirmation (Wagenmakers; COS); hypothetical bias (Schmidt & Bijmolt) |
 | Payment outranks opinion | Schmidt & Bijmolt; Miller et al.; Morning Consult |
 | Threshold frozen in advance | Evan Miller; registered reports |
 | Report false alarms and misses | Signal detection theory |
