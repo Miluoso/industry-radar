@@ -1,0 +1,28 @@
+=== evidence_grade.py 真实运行输出 (2026-12-21) ===
+
+--- 场景A: 热度最高的16157(纯论坛信号) ---
+evidence tier: C
+supports: Generate hypotheses only — never close a decision
+ceiling conclusion: Worth watching (or deeper research if multi-source + persistent)
+independent sources: 1 (of 1 items)
+
+--- 场景B: 真实付款+退款(5088) ---
+evidence tier: A
+supports: Decide directly: scale, commit budget, lock supply
+ceiling conclusion: Opportunity initially validated (if supply gap + counter-evidence also present)
+independent sources: 1 (of 1 items)
+NOTE: fewer than 2 independent sources -> verify before closing.
+
+--- 场景C: 主聚类12条/4独立来源 ---
+evidence tier: C
+supports: Generate hypotheses only — never close a decision
+ceiling conclusion: Worth watching (or deeper research if multi-source + persistent)
+independent sources: 4 (of 12 items)
+NOTE: stacking many low-tier items does NOT upgrade the tier.
+
+--- 场景D: 堆叠20条论坛信号 ---
+evidence tier: C
+supports: Generate hypotheses only — never close a decision
+ceiling conclusion: Worth watching (or deeper research if multi-source + persistent)
+independent sources: 6 (of 20 items)
+NOTE: stacking many low-tier items does NOT upgrade the tier.
