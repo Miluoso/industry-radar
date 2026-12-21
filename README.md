@@ -10,7 +10,7 @@
 
 | 数值 | 条件 / 数据集 | 95% CI | 类型 | 出处 |
 |---|---|---|---|---|
-| 12 条 | GitHub 公开 issue，`anthropics/claude-code`，采集于 2026-12-21 | 不适用（计数） | 自跑采集 | 本地 `data/raw/issues.jsonl`；发布版本不含 |
+| 12 条 | GitHub 公开 issue，`anthropics/claude-code`，采集于 2026-12-21 | 不适用（计数） | 自跑采集 | [`data/raw/issues.jsonl`](data/raw/issues.jsonl)（脱敏索引，不含评论正文） |
 | 6 张卡：1 复核 / 5 拒 | 上述 12 条信号；pipeline `task=final` | 不适用（N=6，描述性） | 自跑 | `data/analysis/latest.json` |
 | 1504 条评论 / 698 个赞 | issue #16157，2026-01-03；评论数定义是讨论热度 | 不适用（平台计数） | 自跑采集 | [`demo/DEMO-REPORT.md`](demo/DEMO-REPORT.md) |
 | 888 条评论 / 477 个赞 | issue #38335，2026-03-24 | 不适用（平台计数） | 自跑采集 | [`demo/DEMO-REPORT.md`](demo/DEMO-REPORT.md) |
@@ -64,6 +64,8 @@ python scripts/sdt_validate.py --input data/history/cards.jsonl --json
 ```
 
 最后一条在缺少带结果的历史卡时返回退出码 2 且不输出任何 d′、β 或 C，这是预期行为。
+
+description 取 189 字符，按 claude.ai 上传入口的 200 字符上限设计（Anthropic 规范允许 1024）。取舍是压缩触发词清单：只保留四个必需触发词，完整触发场景见 `SKILL.md` 正文的「When to use / when not to」。CI 与一致性检查都以 200 为门槛。
 
 ```
 industry-radar/

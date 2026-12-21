@@ -82,10 +82,12 @@ jobs:
           desc = re.search(r"^description:\s*(.+?)(?=^\w+:|\Z)", fm, re.M | re.S).group(1)
           desc = " ".join(desc.split()).strip("\"'")
           assert name == "industry-radar", name
-          assert len(desc) <= 1024, f"description too long: {len(desc)}"
+          # 200 chars is the claude.ai upload limit; Anthropic allows 1024.
+          # We target the stricter one so the Skill works on every client.
+          assert len(desc) <= 200, f"description too long for claude.ai: {len(desc)}"
           for kw in ["industry research", "痛点发现", "市场机会", "选品调研"]:
               assert kw in desc, f"missing trigger: {kw}"
-          print(f"frontmatter OK; description {len(desc)} chars")
+          print(f"frontmatter OK; description {len(desc)} chars (claude.ai <= 200)")
           PY
 
       - name: No raw corpus in repository

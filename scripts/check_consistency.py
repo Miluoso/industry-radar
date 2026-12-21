@@ -37,6 +37,18 @@ def main() -> int:
         if not (ROOT / ref).exists():
             problems.append(f"SKILL.md references missing file: {ref}")
 
+    # 1b. description must fit the strictest client (claude.ai = 200 chars).
+    # Anthropic's own ceiling is 1024; we target 200 so the Skill uploads everywhere.
+    desc_line = next((l for l in skill.splitlines() if l.startswith("description:")), "")
+    desc = desc_line.split(":", 1)[1].strip().strip('"').strip("'") if desc_line else ""
+    if not desc:
+        problems.append("SKILL.md has no description")
+    elif len(desc) > 200:
+        problems.append(f"SKILL.md description is {len(desc)} chars; claude.ai limit is 200")
+    for kw in ("industry research", "痛点发现", "市场机会", "选品调研"):
+        if kw not in desc:
+            problems.append(f"SKILL.md description missing trigger: {kw}")
+
     # 2. README points at the docs entry points; every docs file exists with a status line
     readme = read("README.md")
     for rel in ("docs/INDEX.md", "docs/HISTORY.md", "references/sdt-validation.md",
@@ -93,6 +105,18 @@ def main() -> int:
     for mod in ("contracts", "evidence_bus", "supervisor", "normalize", "decide", "pipeline", "sdt"):
         if mod.lower() not in tests.lower():
             problems.append(f"tests do not cover: {mod}")
+
+    # 7b. Inputs referenced by CI and tests must ship in the repository.
+    # A published tree without these makes Actions fail while local runs pass.
+    inputs = ("data/raw/issues.jsonl",)
+    for rel in inputs:
+        path = ROOT / rel
+        if not path.is_file() or path.stat().st_size == 0:
+            problems.append(f"CI/test input missing or empty in repository: {rel}")
+        # CI spells the path literally; tests build it from pathlib segments.
+        leaf = rel.rsplit("/", 1)[-1]
+        if leaf not in ci or leaf not in tests:
+            problems.append(f"CI and tests must both reference shipped input: {leaf}")
 
     # 8. The SDT gate must claim standard beta and never invert the convention
     sdt = read("scripts/sdt_validate.py")

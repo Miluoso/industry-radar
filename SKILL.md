@@ -1,6 +1,6 @@
 ---
 name: industry-radar
-description: Research an industry's trends, discover genuine customer pain points from public signals, and validate or falsify market opportunities with an evidence-graded method. Given an industry or segment, produce traceable research reports and opportunity cards carrying evidence tiers, counter-evidence, and explicit uncertainty. Use when the user asks for industry research, market pain point discovery, demand validation, solution/competitor coverage mapping, opportunity assessment, cross-industry pain point migration, or historical backtesting; also trigger on 行业研究, 痛点发现, 需求验证, 市场机会, 选品调研, 竞品格局, 行业雷达. Skip when the user wants live real-time alerting — this skill is a slow, evidence-first research system, not a monitoring service.
+description: "Evidence-first industry research: turn public signals into graded opportunity cards with frozen validation tests. Use for industry research, pain point discovery, 行业研究, 痛点发现, 市场机会, or 选品调研."
 license: MIT
 compatibility: Requires Python 3.10+ and network access for collectors. Core research workflow runs with no API keys; GitHub collection needs a read-only fine-grained PAT.
 metadata:
