@@ -95,9 +95,10 @@ break the analogy. If mapping back is hard, the structural match is too shallow.
 
 ## 7. Historical backtesting
 
-- Anchor on base rates first (startup failure ~90%, stable for decades), then update
-  with genuinely diagnostic evidence. "Great presenter, big market, some revenue" is
-  not diagnostic — many failures had it too.
+- Anchor on base rates first, then update with genuinely diagnostic evidence. Use
+  sourced figures only; the previously used "startup failure ~90%" was withdrawn
+  (no source, inconsistent with the CB Insights figures). See `docs/FALSIFICATION.md`.
+  "Great presenter, big market, some revenue" is not diagnostic — many failures had it too.
 - Compare four reference classes: broad / close / recent / same-mechanism, each with
   inclusion criteria, sample size, time range, and whether only survivors are visible.
 - Backtesting must not use future information (look-ahead bias).

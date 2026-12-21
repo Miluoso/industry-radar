@@ -142,11 +142,11 @@ the watchlist, not in the build plan.
 - Is a small-niche signal being read as a viable market? → check aggregation cost
   and unit economics; see `scientific-foundations.md` §7.
 - Did I find disconfirming evidence, or only search for confirmation? → run a
-  red-team pass before signing.
+  red-team pass before recording the result.
 
 ## After the test
 
 Record in the opportunity card: the pre-registration block (unchanged), the raw
-result, who signed, the verdict (`pass` / `fail` / `inconclusive`), and what would
+result, who ran the test, the verdict (`pass` / `fail` / `inconclusive`), and what would
 change the verdict. If the result is `pass`, you may raise confidence — never
 certainty. If `fail`, kill or revise the hypothesis; do not reinterpret it.

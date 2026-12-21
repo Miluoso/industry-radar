@@ -24,11 +24,15 @@ MAX_AGE_DAYS = 365  # competitive prices / paper stats are re-checked yearly
 FACT_CHECKS = {
     "46,984": ("references/competitive-landscape.md", "2026-12-01", "CB Insights median contract"),
     "1504": ("demo/DEMO-REPORT.md", "2026-12-21", "1504 comments vs one payment"),
+    "42%": ("references/scientific-foundations.md", "2026-12-01", "CB Insights no-market-need share"),
+    "43%": ("references/scientific-foundations.md", "2026-12-01", "CB Insights poor-PMF share"),
+    "385": ("references/scientific-foundations.md", "2026-12-01", "classifiable shutdowns"),
+    "101": ("references/scientific-foundations.md", "2026-12-01", "early post-mortems"),
     "21%": ("references/scientific-foundations.md", "2026-12-01", "hypothetical WTP bias"),
     "26%": ("references/scientific-foundations.md", "2026-12-01", "optional stopping false positive"),
     "56%": ("references/scientific-foundations.md", "2026-12-01", "base-rate neglect"),
-    "7% 至 30%": ("references/competitive-landscape.md", "2026-12-01",
-                "Deep Research citation failure", "7–30%"),
+    "7–30%": ("references/competitive-landscape.md", "2026-12-01",
+              "Deep Research citation failure", "7–30%"),
     "+146%": ("references/competitive-landscape.md", "2026-12-01", "Exploding Topics card vs actual", "+146%"),
 }
 # Normalize legacy 3-tuples to 4-tuples.

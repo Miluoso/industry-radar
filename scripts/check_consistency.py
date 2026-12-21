@@ -37,18 +37,26 @@ def main() -> int:
         if not (ROOT / ref).exists():
             problems.append(f"SKILL.md references missing file: {ref}")
 
-    # 2. README structure listing must match real files
+    # 2. README points at the docs entry points; every docs file exists with a status line
     readme = read("README.md")
-    for name in ("scientific-foundations.md", "competitive-landscape.md",
-                 "validation-playbook.md", "crowding-metrics.md", "operations-and-quality.md"):
-        if name not in readme:
-            problems.append(f"README structure omits {name}")
+    for rel in ("docs/INDEX.md", "docs/HISTORY.md", "references/sdt-validation.md",
+                "scripts/sdt_validate.py"):
+        if rel not in readme:
+            problems.append(f"README omits required entry point: {rel}")
+    statuses = ("【当前有效】", "【历史快照·结论已撤回】", "【方法记录】")
+    for path in sorted((ROOT / "docs").glob("*.md")):
+        text = path.read_text(encoding="utf-8")
+        if not any(s in text for s in statuses):
+            problems.append(f"docs file missing status line: {path.name}")
 
-    # 3. No banned "AI never issues the final verdict" phrasing remains
+    # 3. No banned verdict slogans remain (HISTORY documents withdrawn phrases on purpose)
     banned = ["AI never issues the final verdict", "AI 不出最终裁决", "AI may not issue the final verdict",
-              "signed by a human", "never issued by the agent"]
-    for rel in ("README.md", "SKILL.md", "references/scientific-foundations.md",
-                "templates/opportunity-card.md"):
+              "AI may not declare a verdict", "signed by a human", "never issued by the agent",
+              "最终判断由人签署", "带签字栏", "裁决可签字", "人签字裁决"]
+    scanned = ["README.md", "SKILL.md", "templates/opportunity-card.md",
+               "references/scientific-foundations.md", "references/validation-playbook.md"]
+    scanned += [f"docs/{p.name}" for p in (ROOT / "docs").glob("*.md") if p.name != "HISTORY.md"]
+    for rel in scanned:
         text = read(rel)
         for phrase in banned:
             if phrase in text:
@@ -75,15 +83,23 @@ def main() -> int:
 
     # 6. CI must exist and cover unittest + pipeline + number check
     ci = read(".github/workflows/ci.yml")
-    for token in ("unittest", "pipeline/run.py", "verify_readme.py", "check_consistency.py"):
+    for token in ("unittest", "pipeline/run.py", "verify_readme.py", "check_consistency.py",
+                  "sdt_validate.py"):
         if token not in ci:
             problems.append(f"CI workflow missing step: {token}")
 
     # 7. Tests must cover each runtime module by name
     tests = "\n".join(read(f"tests/{p.name}") for p in (ROOT / "tests").glob("test_*.py"))
-    for mod in ("contracts", "evidence_bus", "supervisor", "normalize", "decide", "pipeline"):
+    for mod in ("contracts", "evidence_bus", "supervisor", "normalize", "decide", "pipeline", "sdt"):
         if mod.lower() not in tests.lower():
             problems.append(f"tests do not cover: {mod}")
+
+    # 8. The SDT gate must claim standard beta and never invert the convention
+    sdt = read("scripts/sdt_validate.py")
+    if "beta_reciprocal" not in sdt:
+        problems.append("sdt_validate.py does not expose beta_reciprocal")
+    if "math.exp((z_f * z_f - z_h * z_h) / 2.0)" not in sdt:
+        problems.append("sdt_validate.py does not use the standard beta convention")
 
     if problems:
         print(f"consistency FAILED with {len(problems)} problem(s):")

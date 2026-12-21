@@ -36,12 +36,20 @@ class TestScripts(unittest.TestCase):
 
     def test_banned_phrases_absent(self):
         files = ["README.md", "SKILL.md", "references/scientific-foundations.md",
-                 "templates/opportunity-card.md"]
-        banned = ["AI never issues the final verdict", "AI 不出最终裁决", "signed by a human"]
+                 "templates/opportunity-card.md", "docs/INDEX.md", "docs/DECISION-FINAL.md",
+                 "docs/FALSIFICATION.md", "docs/DATA-COMPLIANCE.md"]
+        banned = ["AI never issues the final verdict", "AI 不出最终裁决", "signed by a human",
+                  "最终判断由人签署", "带签字栏", "裁决可签字", "人签字裁决"]
         for rel in files:
             text = (ROOT / rel).read_text(encoding="utf-8")
             for phrase in banned:
                 self.assertNotIn(phrase, text, f"{rel} still has {phrase}")
+
+    def test_docs_have_status_lines(self):
+        statuses = ("【当前有效】", "【历史快照·结论已撤回】", "【方法记录】")
+        for path in (ROOT / "docs").glob("*.md"):
+            text = path.read_text(encoding="utf-8")
+            self.assertTrue(any(s in text for s in statuses), f"{path.name} missing status line")
 
 
 if __name__ == "__main__":

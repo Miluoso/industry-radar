@@ -23,8 +23,9 @@ main source of false "opportunities".
   predictions and state in advance what would count against them. Teams that
   precommit to kill conditions prune bad theories before replication.
 
-**Rule derived:** AI may explore freely. AI may not declare a verdict. The verdict
-belongs to a preregistered test executed by a human.
+**Rule derived:** exploration output stays at `hypothesis` until a preregistered
+test is executed outside the agent. The limit is epistemic: public signals
+cannot establish payment intent, so a stronger claim would outrun its evidence.
 
 ## 2. Why preregistration works — the empirical case
 
@@ -105,6 +106,16 @@ Two independent parameters:
 **Rule derived:** report false alarms, not just hits. A method has a fixed d′;
 switching thresholds cannot "prove" demand. To reduce both error types, make the
 evidence cost something.
+
+The standard criterion measures are `β = exp((Z(FAR)² − Z(HR)²)/2) = exp(d′·C)`
+and `C = −0.5[Z(HR)+Z(FAR)]`: β > 1 and C > 0 mean conservative, β < 1 and C < 0
+mean liberal. The reciprocal form `exp((Z(HR)² − Z(FAR)²)/2)` appears in some
+drafts; it is not standard β.
+
+**Status in this repository:** d′ is a design principle, not a measured
+capability. No card carries a retrospective outcome label, so no d′ has been
+computed. The guarded measurement procedure and its refusal conditions are in
+`references/sdt-validation.md`.
 
 ## 5. Base rates and the outside view
 

@@ -138,8 +138,10 @@ step 1–2 before collecting anything.
 
 Stop conditions: evidence insufficient -> report "worth watching" and list what to
 verify next. Never manufacture an opportunity conclusion to complete the output.
-Never run the validation experiment yourself and never score it — that is the
-human's job at the far side of the gate.
+The preregistered experiment itself is executed outside the agent; the agent may
+only re-score *historical* cards that already carry a retrospective outcome
+label, through `scripts/sdt_validate.py`, and only when the labelled sample
+passes that script's hard gate.
 
 ## Output contract
 
@@ -161,6 +163,7 @@ remaining evidence gap is visible to the reader.
 - `references/crowding-metrics.md` — CR5, HHI, entrant rate, homogeneity, price band, switching cost, workarounds. **Load at step 8.**
 - `references/validation-playbook.md` — seven human-run experiments, costs/cycles/pass lines, preregistration, self-deception checklist. **Load at step 10.**
 - `references/scientific-foundations.md` — why the gate, evidence ladder, and falsification rules hold; Popper, preregistration, WTP meta-analysis, signal detection, base rates. **Load when justifying a rule or setting a threshold.**
+- `references/sdt-validation.md` — retrospective d′/β/C measurement of the frozen gate, β convention, history schema, refusal conditions, limits. **Load before interpreting any d′ number or collecting outcome labels.**
 - `references/competitive-landscape.md` — what similar products do, cost, and the honest differentiation. **Load when writing README or positioning.**
 - `references/operations-and-quality.md` — eight opportunity dimensions, feature priority, four data layers, 12 pain fields, five-layer cost ladder, AI quality evaluation, risk register, glossary, backtesting metrics. **Load when designing the pipeline or evaluating quality.**
 - `templates/` — report and opportunity-card templates. **Load at step 11.**
@@ -169,6 +172,7 @@ remaining evidence gap is visible to the reader.
 
 - `scripts/collect_github.py` — rate-limit-aware, ETag-cached, incremental GitHub issue collector skeleton.
 - `scripts/evidence_grade.py` — helper to grade a piece of evidence into tier A–D and print what decision it can support.
+- `scripts/sdt_validate.py` — guarded retrospective d′/β/C calibration; refuses to emit metrics without ≥30 labelled historical cards.
 
 Scripts are executed, never read into context. See each file's docstring for usage.
 

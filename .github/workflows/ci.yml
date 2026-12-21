@@ -46,7 +46,7 @@ jobs:
       - name: Syntax check
         run: |
           python -m py_compile server/contracts.py server/supervisor.py server/evidence_bus.py
-          python -m py_compile server/agents/*.py pipeline/run.py scripts/verify_readme.py scripts/check_consistency.py
+          python -m py_compile server/agents/*.py pipeline/run.py scripts/verify_readme.py scripts/check_consistency.py scripts/sdt_validate.py
 
       - name: Unit tests (offline)
         run: python -m unittest discover -s tests -t . -v
@@ -56,6 +56,9 @@ jobs:
 
       - name: Number freshness check
         run: python scripts/verify_readme.py
+
+      - name: SDT gate refuses without labelled history
+        run: python -c "import subprocess,sys; p=subprocess.run([sys.executable,'scripts/sdt_validate.py','--json'],capture_output=True,text=True); assert p.returncode==2, (p.returncode,p.stdout,p.stderr); assert '\"metrics_computed\": false' in p.stdout; print('SDT gate correctly refuses')"
 
       - name: Cross-artifact consistency
         run: python scripts/check_consistency.py
