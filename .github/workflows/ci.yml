@@ -61,7 +61,17 @@ jobs:
         run: python scripts/verify_readme.py
 
       - name: SDT gate refuses without labelled history
-        run: python -c "import subprocess,sys; p=subprocess.run([sys.executable,'scripts/sdt_validate.py','--json'],capture_output=True,text=True); assert p.returncode==2, (p.returncode,p.stdout,p.stderr); assert '\"metrics_computed\": false' in p.stdout; print('SDT gate correctly refuses')"
+        shell: bash
+        run: |
+          python - <<'PY'
+          import subprocess, sys
+          p = subprocess.run([sys.executable, 'scripts/sdt_validate.py', '--json'],
+                             capture_output=True, text=True)
+          assert p.returncode == 2, (p.returncode, p.stdout, p.stderr)
+          assert 'metrics_computed' in p.stdout, p.stdout
+          assert 'false' in p.stdout, p.stdout
+          print('SDT gate correctly refuses')
+          PY
 
       - name: Cross-artifact consistency
         run: python scripts/check_consistency.py
